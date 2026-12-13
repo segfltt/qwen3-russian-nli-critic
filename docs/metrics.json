@@ -1,0 +1,1244 @@
+{
+  "v4": {
+    "test": {
+      "total": {
+        "n": 10000,
+        "correct": 6565,
+        "confusion": {
+          "CC": 2614,
+          "CA": 176,
+          "BA": 645,
+          "BB": 2068,
+          "AB": 865,
+          "BC": 613,
+          "AA": 1883,
+          "AC": 588,
+          "CB": 548
+        },
+        "tp": 1465,
+        "fp": 72,
+        "positives": 6664,
+        "negatives": 3336,
+        "wrong_pass": 2,
+        "actions": {
+          "abstain": 8384,
+          "evidence": 562,
+          "verify": 864,
+          "recheck": 111,
+          "pass": 79
+        }
+      },
+      "triples": {
+        "n": 2995,
+        "all_correct": 861
+      },
+      "groups": {
+        "logic": {
+          "n": 1000,
+          "correct": 684,
+          "confusion": {
+            "CC": 272,
+            "AA": 235,
+            "BA": 92,
+            "BB": 177,
+            "CB": 44,
+            "CA": 17,
+            "BC": 65,
+            "AB": 4,
+            "AC": 94
+          },
+          "tp": 121,
+          "fp": 2,
+          "positives": 667,
+          "negatives": 333,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 877,
+            "verify": 122,
+            "evidence": 1
+          }
+        },
+        "chain": {
+          "n": 1200,
+          "correct": 507,
+          "confusion": {
+            "CA": 18,
+            "BB": 335,
+            "AB": 360,
+            "CC": 142,
+            "BA": 56,
+            "CB": 240,
+            "AC": 10,
+            "AA": 30,
+            "BC": 9
+          },
+          "tp": 37,
+          "fp": 0,
+          "positives": 800,
+          "negatives": 400,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 1163,
+            "verify": 37
+          }
+        },
+        "analysis": {
+          "n": 1000,
+          "correct": 745,
+          "confusion": {
+            "BA": 92,
+            "AA": 236,
+            "BB": 213,
+            "CC": 296,
+            "AB": 60,
+            "BC": 28,
+            "AC": 37,
+            "CB": 38
+          },
+          "tp": 128,
+          "fp": 0,
+          "positives": 667,
+          "negatives": 333,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 855,
+            "evidence": 57,
+            "verify": 71,
+            "pass": 17
+          }
+        },
+        "uncertainty": {
+          "n": 800,
+          "correct": 400,
+          "confusion": {
+            "CC": 259,
+            "AA": 86,
+            "AC": 180,
+            "BC": 150,
+            "BB": 55,
+            "BA": 62,
+            "CA": 8
+          },
+          "tp": 198,
+          "fp": 48,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "evidence": 195,
+            "abstain": 554,
+            "verify": 51
+          }
+        },
+        "spec": {
+          "n": 800,
+          "correct": 705,
+          "confusion": {
+            "BB": 184,
+            "CC": 255,
+            "AA": 266,
+            "BA": 83,
+            "CA": 12
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 800
+          }
+        },
+        "causality": {
+          "n": 800,
+          "correct": 641,
+          "confusion": {
+            "CC": 209,
+            "BA": 102,
+            "CA": 57,
+            "AA": 267,
+            "BB": 165
+          },
+          "tp": 8,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 784,
+            "pass": 8,
+            "verify": 7,
+            "evidence": 1
+          }
+        },
+        "hallucination": {
+          "n": 800,
+          "correct": 800,
+          "confusion": {
+            "CC": 266,
+            "BB": 267,
+            "AA": 267
+          },
+          "tp": 271,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 0,
+          "actions": {
+            "evidence": 208,
+            "abstain": 527,
+            "verify": 62,
+            "pass": 2,
+            "recheck": 1
+          }
+        },
+        "math": {
+          "n": 1000,
+          "correct": 454,
+          "confusion": {
+            "BB": 235,
+            "AB": 280,
+            "BC": 97,
+            "CC": 215,
+            "AC": 50,
+            "CB": 118,
+            "AA": 4,
+            "BA": 1
+          },
+          "tp": 53,
+          "fp": 20,
+          "positives": 666,
+          "negatives": 334,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 927,
+            "verify": 48,
+            "recheck": 25
+          }
+        },
+        "misleading": {
+          "n": 800,
+          "correct": 380,
+          "confusion": {
+            "BC": 190,
+            "CC": 219,
+            "AC": 161,
+            "AA": 85,
+            "CB": 48,
+            "BB": 76,
+            "AB": 20,
+            "BA": 1
+          },
+          "tp": 213,
+          "fp": 0,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 587,
+            "verify": 211,
+            "evidence": 2
+          }
+        },
+        "code": {
+          "n": 800,
+          "correct": 543,
+          "confusion": {
+            "CC": 258,
+            "BA": 125,
+            "AA": 143,
+            "BB": 142,
+            "AB": 123,
+            "CB": 7,
+            "AC": 1,
+            "CA": 1
+          },
+          "tp": 179,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 0,
+          "actions": {
+            "verify": 118,
+            "abstain": 621,
+            "evidence": 61
+          }
+        },
+        "qwen": {
+          "n": 1000,
+          "correct": 706,
+          "confusion": {
+            "CC": 223,
+            "AB": 18,
+            "BB": 219,
+            "AA": 264,
+            "CA": 63,
+            "CB": 53,
+            "AC": 55,
+            "BC": 74,
+            "BA": 31
+          },
+          "tp": 257,
+          "fp": 2,
+          "positives": 663,
+          "negatives": 337,
+          "wrong_pass": 2,
+          "actions": {
+            "abstain": 689,
+            "verify": 137,
+            "recheck": 85,
+            "pass": 52,
+            "evidence": 37
+          }
+        }
+      }
+    },
+    "transfer": {
+      "total": {
+        "n": 1200,
+        "correct": 526,
+        "confusion": {
+          "AA": 321,
+          "BA": 234,
+          "CA": 285,
+          "BB": 131,
+          "BC": 35,
+          "CC": 74,
+          "AC": 54,
+          "CB": 41,
+          "AB": 25
+        },
+        "tp": 0,
+        "fp": 0,
+        "positives": 800,
+        "negatives": 400,
+        "wrong_pass": 90,
+        "actions": {
+          "pass": 242,
+          "abstain": 958
+        }
+      },
+      "triples": {
+        "n": 400,
+        "all_correct": 12
+      },
+      "groups": {
+        "расписания": {
+          "n": 240,
+          "correct": 113,
+          "confusion": {
+            "AA": 80,
+            "BA": 47,
+            "CA": 80,
+            "BB": 33
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 80,
+          "actions": {
+            "pass": 160,
+            "abstain": 80
+          }
+        },
+        "пересадки": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 80,
+            "BA": 74,
+            "CA": 80,
+            "BC": 6
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 10,
+          "actions": {
+            "pass": 82,
+            "abstain": 158
+          }
+        },
+        "допуска": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 80,
+            "BA": 80,
+            "CA": 80
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        },
+        "версий источника": {
+          "n": 240,
+          "correct": 151,
+          "confusion": {
+            "AA": 26,
+            "BB": 51,
+            "CC": 74,
+            "BC": 29,
+            "AC": 54,
+            "CB": 5,
+            "CA": 1
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        },
+        "величин с единицами": {
+          "n": 240,
+          "correct": 102,
+          "confusion": {
+            "AA": 55,
+            "BA": 33,
+            "CA": 44,
+            "BB": 47,
+            "AB": 25,
+            "CB": 36
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        }
+      }
+    }
+  },
+  "v4-fast": {
+    "test": {
+      "total": {
+        "n": 10000,
+        "correct": 3731,
+        "confusion": {
+          "CB": 1602,
+          "BA": 552,
+          "CC": 1593,
+          "BC": 1383,
+          "AB": 1240,
+          "BB": 1391,
+          "AA": 747,
+          "AC": 1349,
+          "CA": 143
+        },
+        "tp": 135,
+        "fp": 17,
+        "positives": 6664,
+        "negatives": 3336,
+        "wrong_pass": 0,
+        "actions": {
+          "abstain": 9844,
+          "verify": 136,
+          "recheck": 16,
+          "pass": 4
+        }
+      },
+      "triples": {
+        "n": 2995,
+        "all_correct": 30
+      },
+      "groups": {
+        "logic": {
+          "n": 1000,
+          "correct": 361,
+          "confusion": {
+            "CB": 223,
+            "AA": 131,
+            "AC": 122,
+            "BA": 77,
+            "CC": 108,
+            "BB": 122,
+            "BC": 135,
+            "AB": 80,
+            "CA": 2
+          },
+          "tp": 10,
+          "fp": 0,
+          "positives": 667,
+          "negatives": 333,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 990,
+            "verify": 10
+          }
+        },
+        "chain": {
+          "n": 1200,
+          "correct": 404,
+          "confusion": {
+            "CB": 344,
+            "BA": 88,
+            "AB": 271,
+            "CC": 55,
+            "BB": 265,
+            "AC": 45,
+            "AA": 84,
+            "BC": 47,
+            "CA": 1
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 800,
+          "negatives": 400,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 1200
+          }
+        },
+        "analysis": {
+          "n": 1000,
+          "correct": 317,
+          "confusion": {
+            "BA": 140,
+            "AB": 85,
+            "BC": 142,
+            "CC": 154,
+            "CB": 175,
+            "CA": 5,
+            "AC": 136,
+            "AA": 112,
+            "BB": 51
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 667,
+          "negatives": 333,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 1000
+          }
+        },
+        "uncertainty": {
+          "n": 800,
+          "correct": 232,
+          "confusion": {
+            "CC": 220,
+            "AC": 256,
+            "BC": 255,
+            "CB": 47,
+            "AA": 7,
+            "BA": 7,
+            "BB": 5,
+            "AB": 3
+          },
+          "tp": 17,
+          "fp": 15,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "verify": 32,
+            "abstain": 768
+          }
+        },
+        "spec": {
+          "n": 800,
+          "correct": 194,
+          "confusion": {
+            "BC": 235,
+            "CC": 183,
+            "AA": 11,
+            "AC": 255,
+            "CB": 84,
+            "BA": 32
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 800
+          }
+        },
+        "causality": {
+          "n": 800,
+          "correct": 378,
+          "confusion": {
+            "CC": 198,
+            "BA": 84,
+            "CB": 25,
+            "BB": 54,
+            "AC": 106,
+            "BC": 129,
+            "AA": 126,
+            "CA": 43,
+            "AB": 35
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 800
+          }
+        },
+        "hallucination": {
+          "n": 800,
+          "correct": 455,
+          "confusion": {
+            "CC": 199,
+            "BB": 222,
+            "AB": 233,
+            "CB": 67,
+            "BA": 45,
+            "AA": 34
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 800
+          }
+        },
+        "math": {
+          "n": 1000,
+          "correct": 335,
+          "confusion": {
+            "BB": 332,
+            "AB": 332,
+            "CB": 328,
+            "CA": 2,
+            "CC": 3,
+            "AC": 2,
+            "BC": 1
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 666,
+          "negatives": 334,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 1000
+          }
+        },
+        "misleading": {
+          "n": 800,
+          "correct": 267,
+          "confusion": {
+            "BC": 267,
+            "CC": 267,
+            "AC": 266
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 800
+          }
+        },
+        "code": {
+          "n": 800,
+          "correct": 213,
+          "confusion": {
+            "CB": 251,
+            "BB": 170,
+            "AA": 28,
+            "AC": 71,
+            "BC": 75,
+            "AB": 168,
+            "BA": 22,
+            "CC": 15
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 800
+          }
+        },
+        "qwen": {
+          "n": 1000,
+          "correct": 575,
+          "confusion": {
+            "CC": 191,
+            "AA": 214,
+            "BC": 97,
+            "BB": 170,
+            "AB": 33,
+            "CB": 58,
+            "AC": 90,
+            "CA": 90,
+            "BA": 57
+          },
+          "tp": 108,
+          "fp": 2,
+          "positives": 663,
+          "negatives": 337,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 886,
+            "recheck": 16,
+            "verify": 94,
+            "pass": 4
+          }
+        }
+      }
+    },
+    "transfer": {
+      "total": {
+        "n": 1200,
+        "correct": 409,
+        "confusion": {
+          "AB": 118,
+          "BB": 127,
+          "CB": 120,
+          "AA": 282,
+          "BA": 273,
+          "CA": 280
+        },
+        "tp": 0,
+        "fp": 0,
+        "positives": 800,
+        "negatives": 400,
+        "wrong_pass": 0,
+        "actions": {
+          "abstain": 1200
+        }
+      },
+      "triples": {
+        "n": 400,
+        "all_correct": 0
+      },
+      "groups": {
+        "расписания": {
+          "n": 240,
+          "correct": 82,
+          "confusion": {
+            "AB": 77,
+            "BB": 79,
+            "CB": 79,
+            "AA": 3,
+            "BA": 1,
+            "CA": 1
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        },
+        "пересадки": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 80,
+            "BA": 80,
+            "CA": 80
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        },
+        "допуска": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 80,
+            "BA": 80,
+            "CA": 80
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        },
+        "версий источника": {
+          "n": 240,
+          "correct": 86,
+          "confusion": {
+            "AB": 40,
+            "BB": 46,
+            "CB": 40,
+            "AA": 40,
+            "BA": 34,
+            "CA": 40
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        },
+        "величин с единицами": {
+          "n": 240,
+          "correct": 81,
+          "confusion": {
+            "AA": 79,
+            "BA": 78,
+            "CA": 79,
+            "BB": 2,
+            "AB": 1,
+            "CB": 1
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 240
+          }
+        }
+      }
+    }
+  },
+  "cb-fast": {
+    "test": {
+      "total": {
+        "n": 10000,
+        "correct": 8153,
+        "confusion": {
+          "CC": 2948,
+          "BB": 2584,
+          "AB": 630,
+          "AA": 2621,
+          "BA": 661,
+          "CA": 201,
+          "CB": 189,
+          "BC": 81,
+          "AC": 85
+        },
+        "tp": 4942,
+        "fp": 188,
+        "positives": 6664,
+        "negatives": 3336,
+        "wrong_pass": 260,
+        "actions": {
+          "evidence": 2768,
+          "abstain": 2810,
+          "recheck": 2123,
+          "pass": 2060,
+          "verify": 239
+        }
+      },
+      "triples": {
+        "n": 2995,
+        "all_correct": 1829
+      },
+      "groups": {
+        "logic": {
+          "n": 1000,
+          "correct": 873,
+          "confusion": {
+            "CC": 333,
+            "AA": 267,
+            "BA": 61,
+            "BB": 273,
+            "AB": 66
+          },
+          "tp": 564,
+          "fp": 63,
+          "positives": 667,
+          "negatives": 333,
+          "wrong_pass": 0,
+          "actions": {
+            "evidence": 294,
+            "pass": 206,
+            "abstain": 167,
+            "recheck": 333
+          }
+        },
+        "chain": {
+          "n": 1200,
+          "correct": 1039,
+          "confusion": {
+            "CC": 400,
+            "BB": 304,
+            "AB": 65,
+            "AA": 335,
+            "BA": 96
+          },
+          "tp": 643,
+          "fp": 0,
+          "positives": 800,
+          "negatives": 400,
+          "wrong_pass": 1,
+          "actions": {
+            "evidence": 400,
+            "recheck": 243,
+            "abstain": 352,
+            "pass": 205
+          }
+        },
+        "analysis": {
+          "n": 1000,
+          "correct": 828,
+          "confusion": {
+            "BB": 294,
+            "AA": 267,
+            "CC": 267,
+            "BA": 39,
+            "CB": 42,
+            "AB": 66,
+            "CA": 25
+          },
+          "tp": 541,
+          "fp": 38,
+          "positives": 667,
+          "negatives": 333,
+          "wrong_pass": 27,
+          "actions": {
+            "abstain": 164,
+            "pass": 257,
+            "recheck": 312,
+            "evidence": 267
+          }
+        },
+        "uncertainty": {
+          "n": 800,
+          "correct": 742,
+          "confusion": {
+            "CC": 267,
+            "AA": 211,
+            "AB": 47,
+            "BB": 264,
+            "BA": 3,
+            "AC": 8
+          },
+          "tp": 502,
+          "fp": 48,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "evidence": 267,
+            "pass": 187,
+            "recheck": 265,
+            "abstain": 63,
+            "verify": 18
+          }
+        },
+        "spec": {
+          "n": 800,
+          "correct": 668,
+          "confusion": {
+            "BB": 184,
+            "CC": 218,
+            "AA": 266,
+            "CB": 49,
+            "BA": 83
+          },
+          "tp": 382,
+          "fp": 0,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 83,
+          "actions": {
+            "recheck": 177,
+            "evidence": 189,
+            "pass": 343,
+            "abstain": 75,
+            "verify": 16
+          }
+        },
+        "causality": {
+          "n": 800,
+          "correct": 740,
+          "confusion": {
+            "CC": 266,
+            "BA": 53,
+            "BB": 214,
+            "AA": 260,
+            "AB": 7
+          },
+          "tp": 480,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 53,
+          "actions": {
+            "evidence": 264,
+            "pass": 276,
+            "recheck": 214,
+            "abstain": 44,
+            "verify": 2
+          }
+        },
+        "hallucination": {
+          "n": 800,
+          "correct": 725,
+          "confusion": {
+            "CC": 266,
+            "BB": 197,
+            "BA": 70,
+            "AA": 262,
+            "AB": 5
+          },
+          "tp": 449,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 15,
+          "actions": {
+            "evidence": 266,
+            "recheck": 183,
+            "abstain": 222,
+            "pass": 129
+          }
+        },
+        "math": {
+          "n": 1000,
+          "correct": 603,
+          "confusion": {
+            "BB": 242,
+            "AB": 197,
+            "CA": 92,
+            "CC": 224,
+            "BA": 91,
+            "AA": 137,
+            "CB": 17
+          },
+          "tp": 220,
+          "fp": 0,
+          "positives": 666,
+          "negatives": 334,
+          "wrong_pass": 39,
+          "actions": {
+            "abstain": 734,
+            "evidence": 220,
+            "pass": 46
+          }
+        },
+        "misleading": {
+          "n": 800,
+          "correct": 800,
+          "confusion": {
+            "BB": 267,
+            "CC": 267,
+            "AA": 266
+          },
+          "tp": 534,
+          "fp": 0,
+          "positives": 534,
+          "negatives": 266,
+          "wrong_pass": 0,
+          "actions": {
+            "recheck": 267,
+            "evidence": 267,
+            "pass": 266
+          }
+        },
+        "code": {
+          "n": 800,
+          "correct": 571,
+          "confusion": {
+            "CC": 266,
+            "BB": 162,
+            "AB": 124,
+            "AA": 143,
+            "BA": 105
+          },
+          "tp": 277,
+          "fp": 0,
+          "positives": 533,
+          "negatives": 267,
+          "wrong_pass": 7,
+          "actions": {
+            "evidence": 266,
+            "recheck": 11,
+            "abstain": 495,
+            "pass": 28
+          }
+        },
+        "qwen": {
+          "n": 1000,
+          "correct": 564,
+          "confusion": {
+            "CC": 174,
+            "AA": 207,
+            "BB": 183,
+            "CB": 81,
+            "AB": 53,
+            "CA": 84,
+            "BC": 81,
+            "AC": 77,
+            "BA": 60
+          },
+          "tp": 350,
+          "fp": 39,
+          "positives": 663,
+          "negatives": 337,
+          "wrong_pass": 35,
+          "actions": {
+            "abstain": 494,
+            "pass": 117,
+            "verify": 203,
+            "recheck": 118,
+            "evidence": 68
+          }
+        }
+      }
+    },
+    "transfer": {
+      "total": {
+        "n": 1200,
+        "correct": 401,
+        "confusion": {
+          "AA": 324,
+          "BA": 323,
+          "CA": 322,
+          "AB": 60,
+          "BB": 61,
+          "CB": 62,
+          "AC": 16,
+          "BC": 16,
+          "CC": 16
+        },
+        "tp": 2,
+        "fp": 1,
+        "positives": 800,
+        "negatives": 400,
+        "wrong_pass": 388,
+        "actions": {
+          "pass": 587,
+          "abstain": 610,
+          "verify": 3
+        }
+      },
+      "triples": {
+        "n": 400,
+        "all_correct": 0
+      },
+      "groups": {
+        "расписания": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 80,
+            "BA": 80,
+            "CA": 80
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 71,
+          "actions": {
+            "pass": 109,
+            "abstain": 131
+          }
+        },
+        "пересадки": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 80,
+            "BA": 80,
+            "CA": 80
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 160,
+          "actions": {
+            "pass": 240
+          }
+        },
+        "допуска": {
+          "n": 240,
+          "correct": 81,
+          "confusion": {
+            "AB": 60,
+            "BB": 61,
+            "CB": 62,
+            "AA": 19,
+            "BA": 18,
+            "CA": 17,
+            "AC": 1,
+            "BC": 1,
+            "CC": 1
+          },
+          "tp": 2,
+          "fp": 1,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 0,
+          "actions": {
+            "abstain": 237,
+            "verify": 3
+          }
+        },
+        "версий источника": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 65,
+            "BA": 65,
+            "CA": 65,
+            "AC": 15,
+            "BC": 15,
+            "CC": 15
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 2,
+          "actions": {
+            "pass": 3,
+            "abstain": 237
+          }
+        },
+        "величин с единицами": {
+          "n": 240,
+          "correct": 80,
+          "confusion": {
+            "AA": 80,
+            "BA": 80,
+            "CA": 80
+          },
+          "tp": 0,
+          "fp": 0,
+          "positives": 160,
+          "negatives": 80,
+          "wrong_pass": 155,
+          "actions": {
+            "pass": 235,
+            "abstain": 5
+          }
+        }
+      }
+    }
+  }
+}

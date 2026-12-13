@@ -1,0 +1,5 @@
+{
+  "Critic-1.7B-Q8_0.gguf": "1303511f425219b5a92911ca9b4bfb21dba4c7a9c58e9b32e8e5c44b8a608612",
+  "encoder/model.onnx": "49213b6b9d2fc598117371b73f8f2c4879c7f9b0daa03434b720bc3d0cfdc6c9",
+  "encoder/tokenizer.json": "b6a9f282c732603652189b1fc2f32a2e2578b43927c5cf44a2e3585631419bb0"
+}

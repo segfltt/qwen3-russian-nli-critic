@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Russian NLI Critic · Qwen3 & RuBERT benchmark explorer</title>
+<meta name="description" content="Explore Russian logical inference accuracy, abstention and missed contradictions on 11,200 annotated pairs. Local Qwen3 GGUF and RuBERT ONNX for Open WebUI.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153237;background:#f4f6f1;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1140px,93%);margin:auto}header{background:#10292e;color:white}nav,.line,.tags{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:18px 0}nav a{color:#92f2d6}a{color:#006753;font-weight:600;text-underline-offset:4px}nav b{font-size:19px}nav span{color:#77e6c6;margin-right:8px}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;line-height:1.04;margin:10px 0 16px}h2{font-size:22px;letter-spacing:-.03em;margin:0 0 8px}p{max-width:80ch;margin:6px 0 18px}
+.intro{margin:36px 0 22px}.eyebrow,small,label{font-size:13px;font-weight:650;color:#506769}.eyebrow{text-transform:uppercase;letter-spacing:.13em;color:#00705b}
+button,select{font:inherit;font-weight:600;color:inherit;background:white;border:1px solid #c6d2cf;padding:10px 15px;border-radius:9px;cursor:pointer}
+button[aria-pressed=true]{background:#10292e;color:white;border-color:#10292e}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cb7233;outline-offset:3px}
+.tags{gap:7px;justify-content:start}label{display:flex;align-items:center;gap:10px}select{font-size:15px}
+.cards,.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:17px 0}.deck{grid-template-columns:1.32fr 1fr}
+section,article{background:white;border:1px solid #d5dfda;border-radius:17px;padding:22px;min-width:0}article b{display:block;font-size:clamp(28px,3vw,40px);letter-spacing:-.045em}
+article:first-child{background:#10373a;color:white}article:first-child small{color:#b4e9dc}#warn{background:#ffeadf;border:1px solid #ebcdb9;padding:14px 18px;border-radius:12px;color:#712e13}
+#bars{margin-top:19px}.bar{display:grid;grid-template-columns:9em 1fr 4em;align-items:center;gap:10px;margin:12px 0;font-size:14px}.bar b{text-align:right}
+.track{background:#e8f0ed;border-radius:5px;overflow:hidden}.track i{display:block;height:13px;background:#128674;border-radius:5px}
+table{width:100%;border-spacing:4px;font-size:14px}th{text-align:left;font-weight:550}td{padding:12px 5px;text-align:center;border-radius:6px;font-weight:700}
+thead th{text-align:center}#matrix{margin:18px 0}#split{display:flex;border-radius:6px;overflow:hidden;height:17px;margin:17px 0}
+#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}#legend span{border-left:4px solid;padding-left:9px}footer{margin:20px auto 38px;color:#506769;font-size:14px}details{margin:15px 0}summary{cursor:pointer;font-weight:bold}
+@media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.deck{grid-template-columns:1fr}section,article{padding:16px}.bar{grid-template-columns:8em 1fr 4em;gap:5px;font-size:13px}select{max-width:73vw}label{flex-wrap:wrap}.cards,.deck{gap:9px}td{padding:9px 3px}table{font-size:12px}}
+</style>
+<header><nav><b><span>[✓]</span>Russian NLI Critic</b><div class="tags"><a href="https://github.com/segfltt/qwen3-russian-nli-critic">GitHub</a> · <a href="https://huggingface.co/sneakybeaky/Qwen3-1.7B-Russian-NLI-Critic-GGUF">Hugging Face</a></div></nav></header>
+<main>
+<div class="intro"><div class="eyebrow">CriticBench / Russian inference · V4</div>
+<h1>What slips past the critic?</h1>
+<p>Explore 11,200 labelled pairs. Each pair contains a source and a claim. A model can pick the right label and still stay silent when its confidence falls below the alert threshold.</p></div>
+<div class="line"><div class="tags"><button id="test" aria-pressed="true">Mixed · 10,000</button><button id="transfer" aria-pressed="false">Transfer · 1,200</button></div>
+<label>Model <select id="model"><option value="v4">V4 · Qwen3 + RuBERT</option><option value="v4-fast">V4 Fast · RuBERT only</option><option value="cb-fast">CB Fast · experimental</option></select></label></div>
+<div class="cards" id="cards" aria-live="polite"></div><div id="warn"></div>
+<div class="deck"><section><div class="line"><h2>By subject</h2><select id="metric" aria-label="Metric"><option value="accuracy">Label accuracy</option><option value="recall">Alert recall</option><option value="coverage">Decision rate</option><option value="fp">False alarm rate</option></select></div>
+<div id="bars"></div><small id="foot"></small></section>
+<section><h2>Where labels diverge</h2><small>Gold label down the left · predicted label across the top</small><div id="matrix"></div>
+<p id="triples"></p><small>Each triple contains three related pairs. All three top labels must match for the group to count.</small></section></div>
+<section><h2>What the user sees</h2><div id="split"></div><div id="legend"></div>
+<details><summary>How to read these numbers</summary>
+<p>Accuracy includes abstentions because the model always has a leading class. Decision rate counts any action except abstention. Recall counts warnings on contradicted or insufficient claims. False alarm rate uses supported claims as the denominator. A mistaken pass is an explicit clearance on an unsupported claim.</p>
+<p>The mixed test contains 9,000 synthetic pairs and 1,000 translated NLI pairs. A baseline using the source alone guessed 6,493 synthetic labels. Transfer tests five different problem types using pairs of possible worlds. Scores across the two splits do not estimate a single population. The exact arithmetic helper is excluded.</p>
+<p>Only V4 is shipped. V4 Fast and CB Fast are comparison runs with their own thresholds. These are aggregate results from a single evaluation, without raw test text or independently reproduced measurements.</p></details></section>
+<footer><a href="metrics.json" download>Download the counts</a> · Client-side explorer · No model calls or analytics</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString("en-US"),pct=(x,n)=>n?(100*x/n).toFixed(2)+"%":"—";
+const names={logic:"Logic",math:"Mathematics",analysis:"Data analysis",chain:"Reasoning steps",uncertainty:"Uncertainty",spec:"Requirements",causality:"Causality",hallucination:"Attribution",misleading:"Denominators",code:"Code",qwen:"Translated NLI",расписания:"Schedules",пересадки:"Connections",допуска:"Eligibility","версий источника":"Source revisions","величин с единицами":"Units"};
+let data,split="test";
+function rate(r,k){return {accuracy:[r.correct,r.n],coverage:[r.n-(r.actions.abstain||0),r.n],recall:[r.tp,r.positives],fp:[r.fp,r.negatives]}[k]}
+function render(){
+ const block=data[$("model").value][split],r=block.total;
+ const labels={accuracy:"Label accuracy",coverage:"Decision rate",recall:"Alert recall",fp:"False alarm rate"};
+ $("cards").innerHTML=Object.entries(labels).map(([k,label])=>{let [x,n]=rate(r,k);return '<article><small>'+label+'</small><b>'+pct(x,n)+'</b><small>'+num(x)+' / '+num(n)+'</small></article>'}).join("");
+ $("warn").textContent=num(r.positives-r.tp)+" of "+num(r.positives)+" unsupported claims received no warning. Inside this group, "+num(r.wrong_pass)+" received an explicit pass.";
+ const k=$("metric").value;
+ $("bars").innerHTML=Object.entries(block.groups).map(([key,row])=>{let [x,n]=rate(row,k);return {name:names[key],x,n,v:n?x/n:0}}).sort((a,b)=>b.v-a.v).map(a=>'<div class="bar" title="'+num(a.x)+' / '+num(a.n)+'"><span>'+a.name+'</span><div class="track"><i style="width:'+100*a.v+'%"></i></div><b>'+pct(a.x,a.n)+'</b></div>').join("");
+ $("foot").textContent="Scale 0–100% · Hover for counts. "+(split==="test"?"The translated subset is included in the mixed total.":"Each subject has 240 pairs.");
+ const classes={A:"Follows",B:"Conflicts",C:"Unknown"};
+ $("matrix").innerHTML='<table><thead><tr><th></th>'+Object.values(classes).map(a=>'<th scope="col">'+a+'</th>').join("")+'</tr></thead><tbody>'+Object.keys(classes).map(a=>'<tr><th scope="row">'+classes[a]+'</th>'+Object.keys(classes).map(b=>{const x=r.confusion[a+b]||0;return '<td style="background:rgba('+(a===b?"20,170,135":"242,124,75")+','+(.06+.42*x/Math.max(...Object.values(r.confusion)))+')">'+num(x)+'</td>'}).join("")+'</tr>').join("")+'</tbody></table>';
+ $("triples").textContent=num(block.triples.all_correct)+" of "+num(block.triples.n)+" triples were fully correct.";
+ const actions=[["abstain","Abstained","#849698"],["pass","Passed","#09836e"],["recheck","Conflict","#cb5937"],["evidence","Missing evidence","#d39b27"],["verify","Review","#7366aa"]];
+ $("split").innerHTML=actions.map(([key,label,color])=>'<i style="background:'+color+';width:'+100*(r.actions[key]||0)/r.n+'%"></i>').join("");
+ $("legend").innerHTML=actions.map(([key,label,color])=>'<span style="border-color:'+color+'">'+label+' · '+num(r.actions[key]||0)+'</span>').join("");
+}
+for(const id of ["test","transfer"])$(id).onclick=()=>{split=id;for(const btn of ["test","transfer"])$(btn).setAttribute("aria-pressed",btn===id);render()};
+$("model").onchange=$("metric").onchange=render;
+fetch("metrics.json").then(r=>r.json()).then(d=>{data=d;render()}).catch(()=>{$("warn").textContent="Open this explorer over HTTP with metrics.json beside it."})
+</script></html>

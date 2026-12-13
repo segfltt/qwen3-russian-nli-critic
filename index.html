@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Критик · LLMHub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e31;background:#f4f4ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:0 auto 3rem}header,section,.row,.tagbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid #c8d2ce;padding:22px 0;font-weight:650}small,footer,p{color:#496266}
+b.logo{letter-spacing:.07em;font-size:15px}i{display:inline-block;width:10px;height:10px;background:#158269;border-radius:100%}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.05em;margin:40px 0 14px}
+p{margin:0 0 24px}section{align-items:stretch;gap:20px}form,article{flex:1;min-width:0;background:#fff;border:1px solid #d5ded8;border-radius:18px;padding:24px}
+label,h2{display:block;font-weight:650;font-size:18px;margin:0}textarea{width:100%;margin:9px 0 16px;resize:vertical;min-height:110px;border:1px solid #b5c7c3;border-radius:10px;padding:13px;font:inherit;color:inherit;background:#fcfcfa}
+:focus-visible{outline:3px solid #75bcac;outline-offset:2px}button{cursor:pointer;background:#066451;border:0;color:white;border-radius:9px;padding:12px 19px;font:inherit;font-weight:600}
+button:disabled{opacity:.6;cursor:progress}button.secondary{color:#126652;background:#e6f4ee;padding:7px 12px;font-size:14px}
+.row{flex-wrap:wrap;margin-top:8px}.tagbar{align-items:flex-start;flex-wrap:wrap;margin:15px 0 6px}
+.mark{padding:4px 10px;font-size:14px;background:#e7edee;border-radius:6px}.pass{background:#d6f1e7;color:#005947}.recheck{background:#ffe5de;color:#8d2b16}.evidence{background:#fef0ce;color:#7a5411}
+article{overflow-wrap:anywhere}article p{margin:6px 0 16px}article h2{padding-bottom:12px;border-bottom:1px solid #d5ded8}
+footer{padding:20px 2px;font-size:14px}details{font-size:14px;color:#496266;margin:10px 0 18px}summary{cursor:pointer}
+output{display:block;margin-top:16px}.card{border-bottom:1px solid #d5ded8;padding-bottom:4px}.card:last-child{border:0}
+@media(max-width:740px){section{flex-direction:column}form,article{padding:18px}h1{margin-top:28px}header{font-size:14px}}
+.verify{background:#ffefd1;color:#784400}
+</style>
+<main>
+<header><b class="logo">LLMHub / КРИТИК</b><small><i></i> Локальная модель · __VERSION__</small></header>
+<h1>Это следует из данных?</h1>
+<p>Вставь фрагмент источника и выводы Qwen. Критик проверит каждый вывод отдельно.</p>
+<section><form id="form">
+<div class="row"><label for="ctx">Исходные данные</label><button class="secondary" type="button" id="sample">Вставить пример</button></div>
+<textarea id="ctx" rows="5" required placeholder="Исходный текст, условия задачи или факты из отчёта"></textarea>
+<label for="claims">Выводы для проверки</label><small>По одному утверждению на строку, до восьми строк</small>
+<textarea id="claims" rows="5" required placeholder="Что именно утверждает модель?"></textarea>
+<label style="font-size:15px;margin-bottom:16px"><input type="checkbox" id="steps"> Проверить по шагам и отметить первую тревогу</label>
+<div class="row"><button id="submit">Проверить</button><button type="reset" class="secondary">Очистить</button></div>
+</form>
+<article><h2>Результат</h2><output id="out" aria-live="polite">Здесь появятся сигналы для перепроверки.</output></article></section>
+<footer>Критик видит только введённый текст. Он может ошибаться и не проверяет достоверность самого источника. При слабом сигнале воздерживается от рекомендации. Данные не отправляются во внешние сервисы.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),out=$('out'),form=$('form')
+const names={supported:'Следует из данных',contradicted:'Противоречит данным',insufficient:'Недостаточно данных'}
+const el=(tag,text,cl='')=>{let e=document.createElement(tag);e.className=cl;e.textContent=text;return e}
+let revision=0
+function clearOutput(){revision++;out.textContent='Здесь появятся сигналы для перепроверки.'}
+form.onreset=form.oninput=clearOutput
+$('sample').onclick=()=>{
+ clearOutput()
+ $('ctx').value='На складе 12 ящиков. В отчёте за июль указаны только эти 12 ящиков.'
+ $('claims').value='На складе 12 ящиков.\nНа складе 30 ящиков.\nВсе ящики синие.'
+}
+form.onsubmit=async ev=>{
+ ev.preventDefault()
+ const context=$('ctx').value.trim(),claims=$('claims').value.split('\n').map(s=>s.trim()).filter(Boolean)
+ if(!context||claims.length<1||claims.length>8){out.textContent='Нужны исходные данные и от одного до восьми выводов.';return}
+ $('submit').disabled=true;out.textContent='Проверяю…';let key=++revision
+ try{
+  const body=$('steps').checked?{context,steps:claims}:{context,claims}
+  const resp=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  const data=await resp.json()
+  if(key!==revision)return
+  if(!resp.ok)throw Error(data.error||'Не удалось проверить данные. Сократи текст и повтори.')
+  out.replaceChildren()
+  if('first_alert' in data){
+    out.append(el('b',data.first_alert?'Первая тревога на шаге '+data.first_alert:'Явных тревог нет. Проверьте слабые сигналы.'))
+    out.append(el('p','Каждый шаг сопоставляется с исходными данными. Числовые равенства и сравнения проверяются отдельно.'))
+  }
+  data.checks.forEach((c,i)=>{
+    const card=el('div','','card'),top=el('div','','tagbar'),det=el('details','')
+    if(c.calculation){
+      const a=c.calculation
+      top.append(el('span',c.action==='pass'?'Вычисление верно':'Ошибка вычисления','mark '+c.action),el('small','Точная арифметика'))
+      card.append(top,el('b',(i+1)+'. '+c.claim),el('p','Слева '+a.left+' · справа '+a.right),el('small',c.feedback))
+      out.append(card)
+      return
+    }
+    const title=c.action==='verify'?'Нужна перепроверка':c.action==='abstain'?'Слабый сигнал · '+names[c.verdict].toLowerCase():names[c.verdict]
+    top.append(el('span',title,'mark '+c.action),el('small',Math.round(c.ms)+' мс'))
+    det.append(el('summary','Оценки модели · '+data.model))
+    for(let k in c.scores)det.append(el('div',names[k]+' · '+c.scores[k].toFixed(3)))
+    if(data.review_threshold!=null)det.append(el('div','Суммарная оценка двух причин для проверки · '+(c.scores.contradicted+c.scores.insufficient).toFixed(3)+' при пороге '+data.review_threshold))
+    det.append(el('small','Порог для отдельной метки '+data.threshold+'. Оценки могут быть завышены.'))
+    card.append(top,el('b',(i+1)+'. '+c.claim),el('p',c.feedback),det);out.append(card)
+  })
+ }catch(e){if(key===revision)out.textContent=e.message}
+ finally{$('submit').disabled=false}
+}
+</script></html>

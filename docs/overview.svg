@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="364" viewBox="0 0 1040 364" role="img" aria-labelledby="title description">
+<title id="title">Russian NLI Critic V4</title>
+<desc id="description">V4 correctly labelled 6565 of 10000 mixed pairs and 526 of 1200 transfer pairs. It caught 1465 of 6664 unsupported claims on the mixed test and zero of 800 on transfer.</desc>
+<rect width="1040" height="364" rx="22" fill="#10292e"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#f3f8f6">
+<g transform="translate(39 37)" stroke="#77e6c6" stroke-width="4" fill="none" stroke-linecap="round"><path d="M0 0h8M0 0v24h8M32 0h-8M32 0v24h-8M9 12l5 5 10-11"/></g>
+<text x="88" y="56" font-size="21" font-weight="bold">Russian NLI Critic</text>
+<text x="998" y="55" font-size="16" text-anchor="end" fill="#a3bfbe">V4   /   Qwen3 1.7B + RuBERT</text>
+<path d="M40 89h960M40 286h960" stroke="#3b5358"/>
+<g font-size="15" fill="#acc6c4" letter-spacing="1"><text x="40" y="126">EVALUATION</text><text x="313" y="126">TOP LABEL ACCURACY</text><text x="825" y="126">ALERT RECALL</text></g>
+<g font-size="21" font-weight="bold"><text x="40" y="177">Mixed test</text><text x="40" y="251">Transfer</text>
+<text x="687" y="177">65.65%</text><text x="687" y="251">43.83%</text><text x="825" y="177">21.98%</text><text x="825" y="251" fill="#ffb098">0%</text></g>
+<g fill="#bed0ce" font-size="15"><text x="40" y="200">10,000 pairs</text><text x="40" y="274">1,200 pairs</text></g>
+<g stroke-width="16" stroke-linecap="round"><path stroke="#304b50" d="M321 169h330M321 243h330"/><path stroke="#77e6c6" d="M321 169h216.645"/><path stroke="#ffb098" d="M321 243h144.65"/></g>
+<text x="40" y="332" font-size="18" fill="#c6d9d6">On unfamiliar tasks, the critic missed all 800 unsupported claims. Review the source yourself.</text>
+</g></svg>
